@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>General Store Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img src="gernal store.jpg" alt="General Store Logo" class="store-logo">
+      <div>
+        <strong>General Store</strong>
+        <small>Management System</small>
+      </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <nav class="nav-menu">
+      <button class="nav-link active" data-page="dashboard">
+        <i class="fa-solid fa-grid-2"></i><span>Dashboard</span>
+      </button>
+
+      <button class="nav-link" data-page="inventory">
+        <i class="fa-solid fa-boxes-stacked"></i><span>Storage / Inventory</span>
+      </button>
+
+      <button class="nav-link" data-page="new-stock">
+        <i class="fa-solid fa-circle-plus"></i><span>New Stock</span>
+      </button>
+
+      <button class="nav-link" data-page="stock-history">
+        <i class="fa-solid fa-clock-rotate-left"></i><span>Stock History</span>
+      </button>
+
+      <button class="nav-link" data-page="sales">
+        <i class="fa-solid fa-cart-shopping"></i><span>Sales</span>
+      </button>
+
+      <button class="nav-link" data-page="customers">
+        <i class="fa-solid fa-users"></i><span>Customers</span>
+      </button>
+
+      <button class="nav-link" data-page="debt">
+        <i class="fa-solid fa-wallet"></i><span>Customer Udhaar</span>
+      </button>
+
+      <button class="nav-link" data-page="payments">
+        <i class="fa-solid fa-money-bill-transfer"></i><span>Payments</span>
+      </button>
+
+      <div class="nav-label nav-label-spaced">MANAGEMENT</div>
+
+      <button class="nav-link" data-page="expenses">
+        <i class="fa-solid fa-receipt"></i><span>Expenses</span>
+      </button>
+
+      <button class="nav-link" data-page="reports">
+        <i class="fa-solid fa-chart-column"></i><span>Reports</span>
+      </button>
+
+      <button class="nav-link" data-page="excel">
+        <i class="fa-solid fa-file-excel"></i><span>Excel Management</span>
+      </button>
+
+      <button class="nav-link" data-page="settings">
+        <i class="fa-solid fa-gear"></i><span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="store-status">
+        <span class="status-dot"></span>
+        <span>Local system</span>
+      </div>
+
+      <div class="manager-mini">
+        <div class="avatar">M</div>
+        <div><strong>Manager</strong><small>Administrator</small></div>
+        <i class="fa-solid fa-ellipsis"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="icon-btn mobile-menu" id="menuToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <div class="breadcrumb">
+        <span>Workspace</span>
+        <i class="fa-solid fa-chevron-right"></i>
+        <strong id="pageCrumb">Dashboard</strong>
+      </div>
+
+      <div class="top-actions">
+        <div class="local-pill">
+          <span class="status-dot"></span> Local Network
+        </div>
+        <button class="icon-btn notification-btn" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <div class="top-avatar">M</div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Dashboard</h1>
+            <p class="muted">Complete overview of your store.</p>
+          </div>
+
+          <div class="heading-actions">
+            <span class="date-chip">
+              <i class="fa-regular fa-calendar"></i>
+              <span id="todayDate"></span>
+            </span>
+            <button class="btn btn-primary" data-go="sales">
+              <i class="fa-solid fa-plus"></i> New Sale
+            </button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Today's Sales</span>
+              <span class="stat-icon green"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <h2 id="todaySalesValue">Rs. 0</h2>
+            <p class="stat-foot">Today's total sales</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Today's Profit</span>
+              <span class="stat-icon blue"><i class="fa-solid fa-coins"></i></span>
+            </div>
+            <h2 id="todayProfitValue">Rs. 0</h2>
+            <p class="stat-foot">Profit from sales</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Customer Udhaar</span>
+              <span class="stat-icon amber"><i class="fa-solid fa-wallet"></i></span>
+            </div>
+            <h2 id="dashboardDebtValue">Rs. 0</h2>
+            <p class="stat-foot">Total outstanding debt</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Inventory Items</span>
+              <span class="stat-icon violet"><i class="fa-solid fa-boxes-stacked"></i></span>
+            </div>
+            <h2 id="dashboardStockValue">0</h2>
+            <p class="stat-foot">Total available quantity</p>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+
+          <article class="panel quick-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Quick Actions</h3>
+                <p class="muted">Common store operations</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="quick-action" data-go="sales">
+                <span class="quick-icon green"><i class="fa-solid fa-cart-plus"></i></span>
+                <span><strong>New Sale</strong><small>Create a sale</small></span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+
+              <button class="quick-action" data-go="new-stock">
+                <span class="quick-icon blue"><i class="fa-solid fa-box-open"></i></span>
+                <span><strong>Add Stock</strong><small>Record new stock</small></span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+
+              <button class="quick-action" data-go="customers">
+                <span class="quick-icon amber"><i class="fa-solid fa-user-plus"></i></span>
+                <span><strong>New Customer</strong><small>Register customer</small></span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+
+              <button class="quick-action" data-go="payments">
+                <span class="quick-icon violet"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                <span><strong>Receive Payment</strong><small>Collect outstanding amount</small></span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel low-stock-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Low Stock Alerts</h3>
+                <p class="muted">Items that need restocking</p>
+              </div>
+              <span class="alert-count" id="lowStockCount">0 alerts</span>
+            </div>
+
+            <div id="dashboardLowStock">
+              <p class="empty-state">No low-stock records loaded.</p>
+            </div>
+
+            <button class="text-btn full-link" data-go="inventory">
+              View inventory <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </article>
+
+          <article class="panel table-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Recent Transactions</h3>
+                <p class="muted">Latest store activity</p>
+              </div>
+              <button class="text-btn" data-go="sales">View all</button>
+            </div>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentTransactionsBody">
+                  <tr><td colspan="5" class="empty-state">No transactions loaded.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- INVENTORY -->
+      <section class="page" id="page-inventory">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PRODUCTS</p>
+            <h1>Storage / Inventory</h1>
+            <p class="muted">Manage all products and available quantities.</p>
+          </div>
+
+          <button class="btn btn-primary" data-go="new-stock">
+            <i class="fa-solid fa-plus"></i> Add New Stock
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="productSearch" placeholder="Search products by name...">
+          </div>
+
+          <select id="inventoryCategoryFilter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="panel">
+          <div class="table-scroll">
+            <table id="inventoryTable">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Purchase Price</th>
+                  <th>Selling Price</th>
+                  <th>Profit / Unit</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colspan="7" class="empty-state">Loading inventory...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- NEW STOCK -->
+      <section class="page" id="page-new-stock">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">INVENTORY</p>
+            <h1>New Stock</h1>
+            <p class="muted">Add a new product or increase existing stock.</p>
+          </div>
+        </div>
+
+        <div class="form-panel panel">
+          <div class="form-title">
+            <h3>Stock Information</h3>
+            <p class="muted">Enter the details of received products.</p>
+          </div>
+
+          <form class="form-grid" id="newStockForm">
+
+            <label>
+              Product Name
+              <input id="stockName" type="text" required placeholder="e.g. Sugar">
+            </label>
+
+            <label>
+              Category
+              <select id="stockCategory" required>
+                <option value="">Select category</option>
+                <option value="__new__">+ New Item</option>
+              </select>
+            </label>
+
+            <label>
+              Quantity
+              <input id="stockQuantity" type="number" min="1" required placeholder="Enter quantity">
+            </label>
+
+            <label>
+              Unit
+              <select id="stockUnit" required>
+                <option value="">Select unit</option>
+                <option value="kg">kg</option>
+                <option value="gram">gram</option>
+                <option value="liter">liter</option>
+                <option value="piece">piece</option>
+                <option value="dozen">dozen</option>
+                <option value="carton">carton</option>
+                <option value="box">box</option>
+              </select>
+            </label>
+
+            <label>
+              Purchase Price (Rs.)
+              <input id="stockPurchasePrice" type="number" min="0" step="0.01" required>
+            </label>
+
+            <label>
+              Profit Percentage (%)
+              <input id="stockProfit" type="number" min="0" step="0.01" required>
+            </label>
+
+            <label class="full-field">
+              Selling Price (Rs.)
+              <input id="stockSellingPrice" type="number" readonly placeholder="Automatically calculated">
+            </label>
+
+            <div class="form-actions full-field">
+              <button type="reset" class="btn btn-light">Clear Form</button>
+              <button class="btn btn-primary" type="submit">
+                Save Stock <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- STOCK HISTORY -->
+      <section class="page" id="page-stock-history">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">INVENTORY RECORDS</p>
+            <h1>Stock History</h1>
+            <p class="muted">Track every stock addition and stock reduction.</p>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="stockHistorySearch" placeholder="Search product...">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Product</th>
+                  <th>Activity</th>
+                  <th>Quantity</th>
+                  <th>Previous Stock</th>
+                  <th>New Stock</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="stockHistoryBody">
+                <tr><td colspan="7" class="empty-state">No stock history loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SALES -->
+      <section class="page" id="page-sales">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">TRANSACTIONS</p>
+            <h1>Sales</h1>
+            <p class="muted">Create bills and record customer payments.</p>
+          </div>
+          <span class="date-chip"><span class="today-copy"></span></span>
+        </div>
+
+        <div class="split-layout">
+
+          <div class="panel form-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>New Sale</h3>
+                <p class="muted">Add purchased items to the bill.</p>
+              </div>
+            </div>
+
+            <form class="form-grid" id="saleForm">
+
+              <label>
+                Customer Type
+                <select id="customerType">
+                  <option value="regular">Regular Customer</option>
+                  <option value="new">New Customer</option>
+                  <option value="walkin">Walk-in Customer</option>
+                </select>
+              </label>
+
+              <label id="regularCustomerWrap">
+                Select Customer
+                <select id="regularCustomer">
+                  <option value="">Select customer</option>
+                </select>
+              </label>
+
+              <div class="customer-selected-note full-field" id="customerFlowNote">
+                Select a customer to continue.
+              </div>
+
+              <label>
+                Search Product
+                <input id="saleProductSearch" placeholder="Search product name...">
+              </label>
+
+              <label>
+                Product
+                <select id="saleProduct">
+                  <option value="">Select product</option>
+                </select>
+              </label>
+
+              <label>
+                Quantity
+                <input id="saleQuantity" type="number" min="1" placeholder="Enter quantity">
+              </label>
+
+              <div class="form-actions full-field">
+                <button type="button" class="btn btn-light" id="addItemBtn">
+                  <i class="fa-solid fa-plus"></i> Add Item
+                </button>
+              </div>
+            </form>
+
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+                </thead>
+                <tbody id="saleItems">
+                  <tr><td colspan="4" class="empty-state">No items added yet.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel bill-panel">
+            <h3>Bill Summary</h3>
+
+            <div class="bill-line">
+              <span>Subtotal</span>
+              <strong id="billSubtotal">Rs. 0</strong>
+            </div>
+
+            <div class="bill-line">
+              <span>Total</span>
+              <strong class="bill-total" id="billTotal">Rs. 0</strong>
+            </div>
+
+            <label class="bill-input">
+              Paid Amount
+              <input type="number" id="paidAmount" min="0" placeholder="Enter amount paid">
+            </label>
+
+            <label class="bill-input">
+              Due Date (if credit)
+              <input type="date" id="saleDueDate">
+            </label>
+
+            <div class="bill-line remaining">
+              <span>Remaining</span>
+              <strong id="remainingAmount">Rs. 0</strong>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="saveSaleBtn" type="button">
+              Save Sale
+            </button>
+
+            <p class="muted tiny">
+              A sale should update inventory and customer balance automatically.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section class="page" id="page-customers">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">RELATIONSHIPS</p>
+            <h1>Customers</h1>
+            <p class="muted">Manage customer profiles and purchase history.</p>
+          </div>
+
+          <button class="btn btn-primary" id="newCustomerBtn">
+            <i class="fa-solid fa-user-plus"></i> New Customer
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="customerSearch" placeholder="Search customers by name or mobile...">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Mobile</th>
+                  <th>Address</th>
+                  <th>Total Purchases</th>
+                  <th>Total Paid</th>
+                  <th>Outstanding Debt</th>
+                  <th>Last Activity</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody">
+                <tr><td colspan="7" class="empty-state">No customers loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMER DEBT -->
+      <section class="page" id="page-debt">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER CREDIT</p>
+            <h1>Customer Udhaar</h1>
+            <p class="muted">Track money customers owe to your store.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid compact-stats">
+          <article class="stat-card">
+            <span class="muted">Total Outstanding Debt</span>
+            <h2 id="totalDebtValue">Rs. 0</h2>
+            <p class="stat-foot">All customers</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="muted">Customers with Debt</span>
+            <h2 id="customersWithDebt">0</h2>
+            <p class="stat-foot">Unpaid customer accounts</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="muted">Overdue Accounts</span>
+            <h2 id="overdueAccounts">0</h2>
+            <p class="stat-foot">Require follow-up</p>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h3>Customer Debt Balances</h3>
+              <p class="muted">Outstanding amounts by customer</p>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Mobile</th>
+                  <th>Total Debt</th>
+                  <th>Due Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="debtTableBody">
+                <tr><td colspan="5" class="empty-state">No debt records loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAYMENTS -->
+      <section class="page" id="page-payments">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">CASH FLOW</p>
+            <h1>Payments</h1>
+            <p class="muted">Record payments received from customers.</p>
+          </div>
+        </div>
+
+        <div class="panel form-panel">
+          <div class="form-title">
+            <h3>Receive Payment</h3>
+            <p class="muted">Record a full or partial customer payment.</p>
+          </div>
+
+          <form class="form-grid" id="paymentForm">
+
+            <label>
+              Customer
+              <select id="paymentCustomer" required>
+                <option value="">Select customer</option>
+              </select>
+            </label>
+
+            <label>
+              Outstanding Balance
+              <input id="paymentOutstanding" readonly placeholder="Rs. 0">
+            </label>
+
+            <label>
+              Payment Amount (Rs.)
+              <input id="paymentAmount" type="number" min="1" required>
+            </label>
+
+            <label>
+              Payment Date
+              <input id="paymentDate" type="date" required>
+            </label>
+
+            <label>
+              Payment Method
+              <select id="paymentMethod">
+                <option value="cash">Cash</option>
+                <option value="bank">Bank Transfer</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Notes
+              <input id="paymentNotes" placeholder="Optional details">
+            </label>
+
+            <div class="form-actions full-field">
+              <button class="btn btn-primary" type="submit">Save Payment</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <h3>Payment History</h3>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody id="paymentHistoryBody">
+                <tr><td colspan="5" class="empty-state">No payments loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPENSES -->
+      <section class="page" id="page-expenses">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">STORE EXPENDITURE</p>
+            <h1>Expenses</h1>
+            <p class="muted">Record and review your store expenses.</p>
+          </div>
+        </div>
+
+        <div class="panel form-panel">
+          <div class="form-title">
+            <h3>Add New Expense</h3>
+            <p class="muted">Keep a record of money spent by the store.</p>
+          </div>
+
+          <form class="form-grid" id="expenseForm">
+
+            <label>
+              Expense Title
+              <input id="expenseTitle" required placeholder="e.g. Electricity bill">
+            </label>
+
+            <label>
+              Expense Category
+              <select id="expenseCategory" required>
+                <option value="">Select category</option>
+                <option value="rent">Shop Rent</option>
+                <option value="electricity">Electricity</option>
+                <option value="transport">Transport</option>
+                <option value="salary">Salary</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Amount (Rs.)
+              <input id="expenseAmount" type="number" min="1" required>
+            </label>
+
+            <label>
+              Expense Date
+              <input id="expenseDate" type="date" required>
+            </label>
+
+            <label class="full-field">
+              Description
+              <input id="expenseDescription" placeholder="Optional details">
+            </label>
+
+            <div class="form-actions full-field">
+              <button class="btn btn-primary" type="submit">Save Expense</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel table-panel">
+          <div class="panel-heading">
+            <h3>Expense History</h3>
+            <strong id="totalExpensesValue">Rs. 0</strong>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Expense</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTableBody">
+                <tr><td colspan="5" class="empty-state">No expenses loaded.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section class="page" id="page-reports">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">ANALYTICS</p>
+            <h1>Reports</h1>
+            <p class="muted">Review store performance and financial records.</p>
+          </div>
+        </div>
+
+        <div class="panel form-panel">
+          <h3>Report Filters</h3>
+
+          <div class="form-grid">
+            <label>
+              Report Type
+              <select id="reportType">
+                <option value="daily">Daily Report</option>
+                <option value="weekly">Weekly Report</option>
+                <option value="monthly">Monthly Report</option>
+                <option value="sales">Sales Report</option>
+                <option value="profit">Profit Report</option>
+                <option value="stock">Stock Report</option>
+                <option value="debt">Customer Debt Report</option>
+                <option value="expenses">Expense Report</option>
+              </select>
+            </label>
+
+            <label>
+              Start Date
+              <input type="date" id="reportStartDate">
+            </label>
+
+            <label>
+              End Date
+              <input type="date" id="reportEndDate">
+            </label>
+
+            <div class="form-actions full-field">
+              <button class="btn btn-primary" type="button" id="generateReportBtn">
+                Generate Report
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid compact-stats">
+          <article class="stat-card">
+            <span class="muted">Total Sales</span>
+            <h2 id="reportSalesValue">Rs. 0</h2>
+          </article>
+
+          <article class="stat-card">
+            <span class="muted">Gross Profit</span>
+            <h2 id="reportProfitValue">Rs. 0</h2>
+          </article>
+
+          <article class="stat-card">
+            <span class="muted">Total Expenses</span>
+            <h2 id="reportExpenseValue">Rs. 0</h2>
+          </article>
+
+          <article class="stat-card">
+            <span class="muted">Net Profit</span>
+            <h2 id="reportNetProfitValue">Rs. 0</h2>
+          </article>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <h3>Report Details</h3>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Description</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody">
+                <tr><td colspan="4" class="empty-state">Generate a report to see results.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXCEL -->
+      <section class="page" id="page-excel">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">DATA & BACKUP</p>
+            <h1>Excel Management</h1>
+            <p class="muted">Export store records and create backups.</p>
+          </div>
+        </div>
+
+        <div class="panel excel-hero">
+          <div class="excel-symbol">
+            <i class="fa-solid fa-file-excel"></i>
+          </div>
+
+          <div>
+            <h2>Store Data Workbook</h2>
+            <p class="muted">
+              Store inventory, sales, customers, payments, debt and expenses.
+            </p>
+            <span class="badge success">Excel Inventory Connected</span>
+          </div>
+        </div>
+
+        <div class="report-grid excel-grid">
+
+          <article class="report-card">
+            <span class="report-icon green">
+              <i class="fa-solid fa-file-export"></i>
+            </span>
+            <h3>Export Inventory</h3>
+            <p>Download the latest inventory records.</p>
+            <button class="btn btn-primary btn-small" id="exportPreview"
+              onclick="window.location.href='http://127.0.0.1:5000/api/export-excel'">
+              <i class="fa-solid fa-download"></i> Export to Excel
+            </button>
+          </article>
+
+          <article class="report-card">
+            <span class="report-icon blue">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+            </span>
+            <h3>Manual Backup</h3>
+            <p>Download a fresh inventory backup.</p>
+            <button class="btn btn-light btn-small" id="backupPreview"
+              onclick="window.location.href='http://127.0.0.1:5000/api/export-excel'">
+              <i class="fa-solid fa-database"></i> Create Backup
+            </button>
+          </article>
+
+          <article class="report-card">
+            <span class="report-icon amber">
+              <i class="fa-solid fa-clock"></i>
+            </span>
+            <h3>Automatic Backup</h3>
+            <p>Scheduled backups will be configured in the backend.</p>
+            <span class="badge warning">Backend required</span>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">PREFERENCES</p>
+            <h1>Settings</h1>
+            <p class="muted">Store and application preferences.</p>
+          </div>
+        </div>
+
+        <div class="panel settings-list">
+
+          <div class="setting-row">
+            <div class="setting-icon"><i class="fa-solid fa-store"></i></div>
+            <div>
+              <strong>Store Information</strong>
+              <p class="muted">Store name and basic details.</p>
+            </div>
+            <span class="badge warning">Backend required</span>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-icon"><i class="fa-solid fa-tags"></i></div>
+            <div>
+              <strong>Product Categories</strong>
+              <p class="muted">Add and manage product categories.</p>
+            </div>
+            <button class="btn btn-light btn-small" id="openCategorySettings">
+              Manage
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-icon"><i class="fa-solid fa-bell"></i></div>
+            <div>
+              <strong>Notifications</strong>
+              <p class="muted">Low stock and overdue payment alerts.</p>
+            </div>
+            <span class="badge warning">Backend required</span>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <strong>Manager Account</strong>
+              <p class="muted">Login and account preferences.</p>
+            </div>
+            <span class="badge warning">Coming Soon</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- CATEGORY MODAL -->
+<div class="modal-backdrop" id="categoryModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeCategoryModal" type="button">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-heading-icon"><i class="fa-solid fa-tags"></i></div>
+    <p class="eyebrow">CATEGORY MANAGEMENT</p>
+    <h2>Add New Category</h2>
+    <p class="muted">Enter a new category name.</p>
+
+    <form id="newCategoryForm" class="modal-form">
+      <label>
+        Category Name
+        <input id="newCategoryName" type="text" required placeholder="e.g. Cosmetics">
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="cancelCategory">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Category</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- CUSTOMER MODAL -->
+<div class="modal-backdrop" id="customerModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true">
+    <button class="modal-close" id="closeCustomerModal" type="button">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="modal-heading-icon"><i class="fa-solid fa-user-plus"></i></div>
+    <p class="eyebrow">CUSTOMER REGISTRATION</p>
+    <h2>Add New Customer</h2>
+    <p class="muted">Enter customer details.</p>
+
+    <form id="newCustomerForm" class="modal-form">
+      <label>
+        Customer Name
+        <input id="newCustomerName" required placeholder="Enter full name">
+      </label>
+
+      <label>
+        Mobile Number
+        <input id="newCustomerMobile" required inputmode="tel" placeholder="03XX-XXXXXXX">
+      </label>
+
+      <label>
+        Address
+        <input id="newCustomerAddress" placeholder="Enter address (optional)">
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="cancelCustomer">Cancel</button>
+        <button type="submit" class="btn btn-primary">
+          Save Customer
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fa-solid fa-circle-check"></i>
+  <span>Action completed</span>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
